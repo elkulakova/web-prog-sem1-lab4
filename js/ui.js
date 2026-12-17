@@ -126,7 +126,7 @@ function renderLocations() {
 
   return createElement('nav', {
     className: 'locations',
-    attrs: { 'aria-label': 'Локации' },
+    attrs: { id: 'locations', 'aria-label': 'Локации' },
     children: [currentButton],
   });
 }
