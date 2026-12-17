@@ -11,8 +11,8 @@ body {
   font-family: "Manrope", "Segoe UI", sans-serif;
   font-weight: 500;
   line-height: 1.45;
-  color: #1f2937;
-  background: #e7f0f8;
+  color: #3d2b1f;
+  background: #fff1dc;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -47,31 +47,31 @@ button {
   border: 0;
   border-radius: 999px;
   padding: 0.55rem 1rem;
-  background: #1f4b6e;
+  background: #e07a24;
   color: #fff;
   font-weight: 600;
 }
 
 .refresh-btn:hover {
-  background: #163a56;
+  background: #c86412;
 }
 
 .refresh-btn:focus-visible {
-  outline: 2px solid #1f4b6e;
+  outline: 2px solid #e07a24;
   outline-offset: 3px;
 }
 
 .current {
   margin-top: 1.5rem;
   padding: 1.25rem 1.35rem 1.4rem;
-  background: #fff;
+  background: #fffaf3;
   border-radius: 1.125rem;
-  box-shadow: 0 10px 28px rgba(31, 75, 110, 0.08);
+  box-shadow: 0 10px 28px rgba(176, 92, 24, 0.12);
 }
 
 .current__label {
   margin: 0;
-  color: #5b6b7c;
+  color: #8d6848;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -94,7 +94,7 @@ button {
 
 .current__summary {
   margin: 0.75rem 0 0;
-  color: #5b6b7c;
+  color: #8d6848;
 }
 
 .forecast {
@@ -108,9 +108,9 @@ button {
   flex: 1;
   min-width: 0;
   padding: 1rem 1.1rem;
-  background: #fff;
+  background: #fffaf3;
   border-radius: 1.125rem;
-  box-shadow: 0 10px 28px rgba(31, 75, 110, 0.08);
+  box-shadow: 0 10px 28px rgba(176, 92, 24, 0.12);
 }
 
 .day__title {
@@ -121,7 +121,7 @@ button {
 }
 
 .day__title--today {
-  color: #1f4b6e;
+  color: #d86a12;
 }
 
 .day__temp {
@@ -133,7 +133,7 @@ button {
 
 .day__summary {
   margin: 0.45rem 0 0;
-  color: #5b6b7c;
+  color: #8d6848;
 }
 
 @media (min-width: 40rem) {
