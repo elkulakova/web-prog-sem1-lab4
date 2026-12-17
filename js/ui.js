@@ -117,6 +117,20 @@ function renderForecast() {
   });
 }
 
+function renderLocations() {
+  const currentButton = createElement('button', {
+    className: 'location location--active',
+    text: 'Текущее местоположение',
+    attrs: { type: 'button' },
+  });
+
+  return createElement('nav', {
+    className: 'locations',
+    attrs: { 'aria-label': 'Локации' },
+    children: [currentButton],
+  });
+}
+
 function renderApp() {
   const title = createElement('h1', {
     className: 'header__title',
@@ -135,7 +149,7 @@ function renderApp() {
   });
 
   const main = createElement('main', {
-    children: [renderCurrentWeather(), renderForecast()],
+    children: [renderLocations(), renderCurrentWeather(), renderForecast()],
   });
 
   const app = createElement('div', {

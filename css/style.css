@@ -61,8 +61,33 @@ button {
   outline-offset: 3px;
 }
 
-.current {
+.locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-top: 1.5rem;
+}
+
+.location {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  background: #fffaf3;
+  font-weight: 600;
+}
+
+.location--active {
+  background: #e07a24;
+  color: #fff;
+}
+
+.location:focus-visible {
+  outline: 2px solid #e07a24;
+  outline-offset: 3px;
+}
+
+.current {
+  margin-top: 0.75rem;
   padding: 1.25rem 1.35rem 1.4rem;
   background: #fffaf3;
   border-radius: 1.125rem;
