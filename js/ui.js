@@ -55,6 +55,68 @@ function renderCurrentWeather() {
   });
 }
 
+function formatDay(date) {
+  const months = [
+    'января',
+    'февраля',
+    'марта',
+    'апреля',
+    'мая',
+    'июня',
+    'июля',
+    'августа',
+    'сентября',
+    'октября',
+    'ноября',
+    'декабря',
+  ];
+
+  return date.getDate() + ' ' + months[date.getMonth()];
+}
+
+function renderDayCard(title, isToday) {
+  let titleClass = 'day__title';
+  if (isToday) {
+    titleClass = 'day__title day__title--today';
+  }
+
+  const heading = createElement('h2', {
+    className: titleClass,
+    text: title,
+  });
+
+  const temp = createElement('p', {
+    className: 'day__temp',
+    text: '—',
+  });
+
+  const summary = createElement('p', {
+    className: 'day__summary',
+    text: '—',
+  });
+
+  return createElement('article', {
+    className: 'day',
+    children: [heading, temp, summary],
+  });
+}
+
+function renderForecast() {
+  const today = new Date();
+  const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+  const afterTomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
+
+  return createElement('section', {
+    className: 'forecast',
+    attrs: { 'aria-label': 'Прогноз на три дня' },
+    children: [
+      renderDayCard('Сегодня, ' + formatDay(today), true),
+      renderDayCard(formatDay(tomorrow), false),
+      renderDayCard(formatDay(afterTomorrow), false),
+    ],
+  });
+}
+
 function renderApp() {
   const title = createElement('h1', {
     className: 'header__title',
@@ -73,7 +135,7 @@ function renderApp() {
   });
 
   const main = createElement('main', {
-    children: [renderCurrentWeather()],
+    children: [renderCurrentWeather(), renderForecast()],
   });
 
   const app = createElement('div', {
