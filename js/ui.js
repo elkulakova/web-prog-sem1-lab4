@@ -131,6 +131,57 @@ function renderLocations() {
   });
 }
 
+function renderCityForm() {
+  const title = createElement('h2', {
+    className: 'city-form__title',
+    text: 'Добавить город',
+  });
+
+  const label = createElement('label', {
+    className: 'city-form__label',
+    text: 'Город',
+    attrs: { for: 'city-input' },
+  });
+
+  const input = createElement('input', {
+    className: 'city-form__input',
+    attrs: {
+      id: 'city-input',
+      type: 'text',
+      name: 'city',
+      placeholder: 'Начните вводить название',
+      autocomplete: 'off',
+    },
+  });
+
+  const suggestions = createElement('ul', {
+    className: 'city-form__suggestions',
+    attrs: { id: 'city-suggestions' },
+  });
+
+  const error = createElement('p', {
+    className: 'city-form__error',
+    attrs: { id: 'city-error' },
+  });
+
+  const button = createElement('button', {
+    className: 'city-form__button',
+    text: 'Добавить',
+    attrs: { type: 'submit' },
+  });
+
+  const form = createElement('form', {
+    className: 'city-form',
+    children: [title, label, input, suggestions, error, button],
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+  });
+
+  return form;
+}
+
 function renderApp() {
   const title = createElement('h1', {
     className: 'header__title',
@@ -149,7 +200,7 @@ function renderApp() {
   });
 
   const main = createElement('main', {
-    children: [renderLocations(), renderCurrentWeather(), renderForecast()],
+    children: [renderLocations(), renderCurrentWeather(), renderForecast(), renderCityForm()],
   });
 
   const app = createElement('div', {

@@ -161,6 +161,79 @@ button {
   color: #8d6848;
 }
 
+.city-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem 1.15rem;
+  background: #fffaf3;
+  border-radius: 1.125rem;
+  box-shadow: 0 10px 28px rgba(176, 92, 24, 0.12);
+}
+
+.city-form__title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.city-form__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #8d6848;
+}
+
+.city-form__input {
+  width: 100%;
+  border: 1px solid #f0d2b4;
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+  font: inherit;
+  color: inherit;
+}
+
+.city-form__input:focus-visible {
+  outline: 2px solid #e07a24;
+  outline-offset: 2px;
+}
+
+.city-form__suggestions {
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  border: 1px solid #f0d2b4;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.city-form__suggestions:empty,
+.city-form__error:empty {
+  display: none;
+}
+
+.city-form__error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.85rem;
+}
+
+.city-form__button {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  background: #e07a24;
+  color: #fff;
+  font-weight: 600;
+}
+
+.city-form__button:hover {
+  background: #c86412;
+}
+
 @media (min-width: 40rem) {
   .forecast {
     flex-direction: row;
