@@ -15,3 +15,48 @@ body {
   background: #e7f0f8;
   -webkit-font-smoothing: antialiased;
 }
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.app {
+  width: min(40rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.75rem 0 2.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header__title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.refresh-btn {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  background: #1f4b6e;
+  color: #fff;
+  font-weight: 600;
+}
+
+.refresh-btn:hover {
+  background: #163a56;
+}
+
+.refresh-btn:focus-visible {
+  outline: 2px solid #1f4b6e;
+  outline-offset: 3px;
+}
