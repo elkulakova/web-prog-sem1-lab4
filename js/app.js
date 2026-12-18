@@ -20,6 +20,7 @@ function selectLocation(button) {
     buttons[i].classList.remove('location--active');
   }
   button.classList.add('location--active');
+  remember();
 
   if (button.textContent === 'Текущее местоположение') {
     if (currentPlace) {
@@ -40,6 +41,51 @@ function selectLocation(button) {
     latitude: city.latitude,
     longitude: city.longitude,
   });
+}
+
+function remember() {
+  const savedCities = [];
+  const buttons = locations.querySelectorAll('.location');
+  let active = 'Текущее местоположение';
+
+  for (let i = 0; i < buttons.length; i++) {
+    const name = buttons[i].textContent;
+    if (buttons[i].classList.contains('location--active')) {
+      active = name;
+    }
+    if (name === 'Текущее местоположение') {
+      continue;
+    }
+    const city = findCity(name);
+    if (!city) {
+      continue;
+    }
+    savedCities.push({
+      name: city.name,
+      latitude: city.latitude,
+      longitude: city.longitude,
+    });
+  }
+
+  savePlaces({
+    current: currentPlace ? {
+      latitude: currentPlace.latitude,
+      longitude: currentPlace.longitude,
+    } : null,
+    cities: savedCities,
+    active: active,
+  });
+}
+
+function addLocationButton(name) {
+  const button = createElement('button', {
+    className: 'location',
+    text: name,
+    attrs: { type: 'button' },
+  });
+  bindLocation(button);
+  locations.append(button);
+  return button;
 }
 
 function bindLocation(button) {
@@ -136,13 +182,7 @@ cityForm.addEventListener('submit', function (event) {
     return;
   }
 
-  const button = createElement('button', {
-    className: 'location',
-    text: city.name,
-    attrs: { type: 'button' },
-  });
-  bindLocation(button);
-  locations.append(button);
+  const button = addLocationButton(city.name);
   selectLocation(button);
   cityInput.value = '';
   cityError.textContent = '';
@@ -241,6 +281,7 @@ function loadCurrentPlace() {
       latitude: position.coords.latitude,
       longitude: position.coords.longitude,
     };
+    remember();
     const active = locations.querySelector('.location--active');
     if (!active || active.textContent === 'Текущее местоположение') {
       loadWeather(currentPlace);
@@ -261,4 +302,45 @@ document.getElementById('refresh-btn').addEventListener('click', function () {
   loadCurrentPlace();
 });
 
-loadCurrentPlace();
+function restorePlaces(saved) {
+  if (saved.current && typeof saved.current.latitude === 'number' && typeof saved.current.longitude === 'number') {
+    currentPlace = {
+      name: 'Текущее местоположение',
+      latitude: saved.current.latitude,
+      longitude: saved.current.longitude,
+    };
+  }
+
+  let activeButton = locations.querySelector('.location');
+  const savedCities = saved.cities || [];
+  for (let i = 0; i < savedCities.length; i++) {
+    const city = savedCities[i];
+    if (!city || !findCity(city.name) || hasLocation(city.name)) {
+      continue;
+    }
+    const button = addLocationButton(city.name);
+    if (city.name === saved.active) {
+      activeButton = button;
+    }
+  }
+
+  if (saved.active === 'Текущее местоположение') {
+    activeButton = locations.querySelector('.location');
+  }
+
+  if (activeButton) {
+    selectLocation(activeButton);
+  }
+}
+
+function start() {
+  const saved = loadPlaces();
+  const hasCities = saved && saved.cities && saved.cities.length;
+  if (saved && (saved.current || hasCities)) {
+    restorePlaces(saved);
+    return;
+  }
+  loadCurrentPlace();
+}
+
+start();
