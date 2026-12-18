@@ -94,6 +94,25 @@ button {
   box-shadow: 0 10px 28px rgba(176, 92, 24, 0.12);
 }
 
+.status {
+  margin: 0 0 0.75rem;
+  color: #8d6848;
+  font-weight: 600;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status--error {
+  color: #b42318;
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .current__label {
   margin: 0;
   color: #8d6848;

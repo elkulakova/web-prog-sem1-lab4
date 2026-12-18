@@ -25,6 +25,11 @@ function createElement(tag, { className, text, attrs = {}, dataset = {}, childre
 }
 
 function renderCurrentWeather() {
+  const status = createElement('p', {
+    className: 'status',
+    attrs: { id: 'weather-status' },
+  });
+
   const label = createElement('p', {
     className: 'current__label',
     text: 'Сейчас',
@@ -51,7 +56,7 @@ function renderCurrentWeather() {
   return createElement('section', {
     className: 'current',
     attrs: { 'aria-label': 'Текущая погода' },
-    children: [label, place, temp, summary],
+    children: [status, label, place, temp, summary],
   });
 }
 
