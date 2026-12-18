@@ -12,7 +12,10 @@ function clearSuggestions() {
 
 let currentPlace = null;
 let activePlace = null;
+let selectedCity = null;
 let requestNumber = 0;
+let searchNumber = 0;
+let searchTimer = null;
 
 function selectLocation(button) {
   const buttons = locations.querySelectorAll('.location');
@@ -31,15 +34,16 @@ function selectLocation(button) {
     return;
   }
 
-  const city = findCity(button.textContent);
-  if (!city) {
+  const latitude = Number(button.dataset.latitude);
+  const longitude = Number(button.dataset.longitude);
+  if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
     return;
   }
 
   loadWeather({
-    name: city.name,
-    latitude: city.latitude,
-    longitude: city.longitude,
+    name: button.textContent,
+    latitude: latitude,
+    longitude: longitude,
   });
 }
 
@@ -56,14 +60,15 @@ function remember() {
     if (name === 'Текущее местоположение') {
       continue;
     }
-    const city = findCity(name);
-    if (!city) {
+    const latitude = Number(buttons[i].dataset.latitude);
+    const longitude = Number(buttons[i].dataset.longitude);
+    if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
       continue;
     }
     savedCities.push({
-      name: city.name,
-      latitude: city.latitude,
-      longitude: city.longitude,
+      name: name,
+      latitude: latitude,
+      longitude: longitude,
     });
   }
 
@@ -77,11 +82,15 @@ function remember() {
   });
 }
 
-function addLocationButton(name) {
+function addLocationButton(city) {
   const button = createElement('button', {
     className: 'location',
-    text: name,
+    text: city.label || city.name,
     attrs: { type: 'button' },
+    dataset: {
+      latitude: city.latitude,
+      longitude: city.longitude,
+    },
   });
   bindLocation(button);
   locations.append(button);
@@ -99,20 +108,22 @@ for (let i = 0; i < initialButtons.length; i++) {
   bindLocation(initialButtons[i]);
 }
 
-function findCity(name) {
-  const query = name.trim().toLowerCase();
-  for (let i = 0; i < cities.length; i++) {
-    if (cities[i].name.toLowerCase() === query) {
-      return cities[i];
-    }
+function cityLabel(city) {
+  if (city.admin1 && city.admin1 !== city.name) {
+    return city.name + ', ' + city.admin1;
   }
-  return null;
+  if (city.country) {
+    return city.name + ', ' + city.country;
+  }
+  return city.name;
 }
 
-function hasLocation(name) {
+function hasLocation(city) {
   const buttons = locations.querySelectorAll('.location');
+  const latitude = String(city.latitude);
+  const longitude = String(city.longitude);
   for (let i = 0; i < buttons.length; i++) {
-    if (buttons[i].textContent === name) {
+    if (buttons[i].dataset.latitude === latitude && buttons[i].dataset.longitude === longitude) {
       return true;
     }
   }
@@ -121,44 +132,58 @@ function hasLocation(name) {
 
 function showSuggestions() {
   clearSuggestions();
-  const query = cityInput.value.trim().toLowerCase();
-  if (!query) {
+  const query = cityInput.value.trim();
+  if (query.length < 2) {
     return;
   }
 
-  let shown = 0;
-  for (let i = 0; i < cities.length; i++) {
-    const city = cities[i];
-    if (city.name.toLowerCase().indexOf(query) === -1) {
-      continue;
+  searchNumber += 1;
+  const searchId = searchNumber;
+
+  fetchCities(query).then(function (results) {
+    if (searchId !== searchNumber || cityInput.value.trim() !== query) {
+      return;
+    }
+    if (!results.length) {
+      cityError.textContent = 'Город не найден';
+      return;
     }
 
-    const option = createElement('button', {
-      className: 'city-form__option',
-      text: city.name,
-      attrs: { type: 'button' },
-    });
-    option.addEventListener('click', function () {
-      cityInput.value = city.name;
-      cityError.textContent = '';
-      clearSuggestions();
-    });
-
-    const item = createElement('li', {
-      children: [option],
-    });
-    citySuggestions.append(item);
-
-    shown += 1;
-    if (shown === 5) {
-      break;
+    for (let i = 0; i < results.length; i++) {
+      const city = results[i];
+      const label = cityLabel(city);
+      const option = createElement('button', {
+        className: 'city-form__option',
+        text: label,
+        attrs: { type: 'button' },
+      });
+      option.addEventListener('click', function () {
+        selectedCity = {
+          label: label,
+          latitude: city.latitude,
+          longitude: city.longitude,
+        };
+        cityInput.value = label;
+        cityError.textContent = '';
+        clearSuggestions();
+      });
+      citySuggestions.append(createElement('li', {
+        children: [option],
+      }));
     }
-  }
+  }).catch(function () {
+    if (searchId !== searchNumber) {
+      return;
+    }
+    cityError.textContent = 'Не удалось загрузить список городов';
+  });
 }
 
 cityInput.addEventListener('input', function () {
+  selectedCity = null;
   cityError.textContent = '';
-  showSuggestions();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(showSuggestions, 300);
 });
 
 cityForm.addEventListener('submit', function (event) {
@@ -171,19 +196,19 @@ cityForm.addEventListener('submit', function (event) {
     return;
   }
 
-  const city = findCity(typed);
-  if (!city) {
-    cityError.textContent = 'Город не найден';
+  if (!selectedCity || selectedCity.label !== typed) {
+    cityError.textContent = 'Выберите город из списка';
     return;
   }
 
-  if (hasLocation(city.name)) {
+  if (hasLocation(selectedCity)) {
     cityError.textContent = 'Этот город уже добавлен';
     return;
   }
 
-  const button = addLocationButton(city.name);
+  const button = addLocationButton(selectedCity);
   selectLocation(button);
+  selectedCity = null;
   cityInput.value = '';
   cityError.textContent = '';
 });
@@ -315,10 +340,10 @@ function restorePlaces(saved) {
   const savedCities = saved.cities || [];
   for (let i = 0; i < savedCities.length; i++) {
     const city = savedCities[i];
-    if (!city || !findCity(city.name) || hasLocation(city.name)) {
+    if (!city || !city.name || typeof city.latitude !== 'number' || typeof city.longitude !== 'number' || hasLocation(city)) {
       continue;
     }
-    const button = addLocationButton(city.name);
+    const button = addLocationButton(city);
     if (city.name === saved.active) {
       activeButton = button;
     }
