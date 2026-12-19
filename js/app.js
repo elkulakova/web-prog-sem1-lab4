@@ -319,7 +319,20 @@ function loadWeather(place) {
     });
 }
 
+function clearForecast() {
+  document.getElementById('current-place').textContent = '—';
+  document.getElementById('current-temp').textContent = '—';
+  document.getElementById('current-summary').textContent = '—';
+  document.querySelector('.forecast').replaceWith(renderForecast());
+}
+
 function loadCurrentPlace() {
+  if (activePlace) {
+    requestNumber += 1;
+    activePlace = null;
+    clearForecast();
+  }
+
   if (!navigator.geolocation) {
     showError('Геолокация недоступна. Добавьте город.');
     return;
