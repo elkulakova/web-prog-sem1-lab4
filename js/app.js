@@ -160,13 +160,11 @@ function hasLocation(city) {
 }
 
 function showSuggestions() {
-  clearSuggestions();
   const query = cityInput.value.trim();
   if (query.length < 2) {
     return;
   }
 
-  searchNumber += 1;
   const searchId = searchNumber;
 
   fetchCities(query).then(function (results) {
@@ -209,8 +207,10 @@ function showSuggestions() {
 }
 
 cityInput.addEventListener('input', function () {
+  searchNumber += 1;
   selectedCity = null;
   cityError.textContent = '';
+  clearSuggestions();
   clearTimeout(searchTimer);
   searchTimer = setTimeout(showSuggestions, 300);
 });
