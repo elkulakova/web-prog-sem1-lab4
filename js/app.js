@@ -83,9 +83,10 @@ function remember() {
 }
 
 function addLocationButton(city) {
+  const label = city.label || city.name;
   const button = createElement('button', {
     className: 'location',
-    text: city.label || city.name,
+    text: label,
     attrs: { type: 'button' },
     dataset: {
       latitude: city.latitude,
@@ -93,7 +94,32 @@ function addLocationButton(city) {
     },
   });
   bindLocation(button);
-  locations.append(button);
+
+  const removeButton = createElement('button', {
+    className: 'location-remove',
+    text: '×',
+    attrs: {
+      type: 'button',
+      'aria-label': 'Удалить ' + label,
+    },
+  });
+
+  const item = createElement('div', {
+    className: 'location-item',
+    children: [button, removeButton],
+  });
+
+  removeButton.addEventListener('click', function () {
+    const wasActive = button.classList.contains('location--active');
+    item.remove();
+    if (wasActive) {
+      selectLocation(locations.querySelector('.location'));
+      return;
+    }
+    remember();
+  });
+
+  locations.append(item);
   return button;
 }
 

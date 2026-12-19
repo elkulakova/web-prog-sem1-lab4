@@ -89,6 +89,29 @@ button {
   outline-offset: 3px;
 }
 
+.location-item {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 0.25rem;
+}
+
+.location-remove {
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fffaf3;
+  color: #8d6848;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.location-remove:hover {
+  background: #f0d2b4;
+}
+
 .current {
   margin-top: 0.75rem;
   padding: 1.25rem 1.35rem 1.4rem;
