@@ -268,13 +268,12 @@ function showError(text) {
   document.getElementById('refresh-btn').disabled = false;
 }
 
-function showForecast(placeName, data) {
+function showForecast(data) {
   const status = document.getElementById('weather-status');
   status.classList.remove('status--error');
   status.textContent = '';
   document.getElementById('refresh-btn').disabled = false;
 
-  document.getElementById('current-place').textContent = placeName;
   document.getElementById('current-temp').textContent = formatTemp(data.current.temperature_2m);
   document.getElementById('current-summary').textContent = weatherText(data.current.weather_code)
     + ', ветер ' + Math.round(data.current.wind_speed_10m) + ' м/с';
@@ -302,6 +301,7 @@ function loadWeather(place) {
   requestNumber += 1;
   const requestId = requestNumber;
   activePlace = place;
+  clearForecast(place.name);
   showLoading();
 
   fetchForecast(place.latitude, place.longitude)
@@ -309,7 +309,7 @@ function loadWeather(place) {
       if (requestId !== requestNumber) {
         return;
       }
-      showForecast(place.name, data);
+      showForecast(data);
     })
     .catch(function () {
       if (requestId !== requestNumber) {
@@ -319,8 +319,8 @@ function loadWeather(place) {
     });
 }
 
-function clearForecast() {
-  document.getElementById('current-place').textContent = '—';
+function clearForecast(placeName = '—') {
+  document.getElementById('current-place').textContent = placeName;
   document.getElementById('current-temp').textContent = '—';
   document.getElementById('current-summary').textContent = '—';
   document.querySelector('.forecast').replaceWith(renderForecast());
