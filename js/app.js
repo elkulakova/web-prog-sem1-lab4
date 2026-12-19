@@ -72,7 +72,7 @@ function remember() {
     });
   }
 
-  savePlaces({
+  const saved = savePlaces({
     current: currentPlace ? {
       latitude: currentPlace.latitude,
       longitude: currentPlace.longitude,
@@ -80,6 +80,9 @@ function remember() {
     cities: savedCities,
     active: active,
   });
+  document.getElementById('storage-status').textContent = saved
+    ? ''
+    : 'Не удалось сохранить локации. После перезагрузки изменения могут пропасть.';
 }
 
 function addLocationButton(city) {

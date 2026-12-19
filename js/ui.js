@@ -204,8 +204,13 @@ function renderApp() {
     children: [title, refreshBtn],
   });
 
+  const storageStatus = createElement('p', {
+    className: 'status status--error',
+    attrs: { id: 'storage-status', role: 'status' },
+  });
+
   const main = createElement('main', {
-    children: [renderLocations(), renderCurrentWeather(), renderForecast(), renderCityForm()],
+    children: [renderLocations(), storageStatus, renderCurrentWeather(), renderForecast(), renderCityForm()],
   });
 
   const app = createElement('div', {

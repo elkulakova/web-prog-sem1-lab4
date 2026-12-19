@@ -15,5 +15,10 @@ function loadPlaces() {
 }
 
 function savePlaces(places) {
-  localStorage.setItem('weather-places', JSON.stringify(places));
+  try {
+    localStorage.setItem('weather-places', JSON.stringify(places));
+    return true;
+  } catch (error) {
+    return false;
+  }
 }
