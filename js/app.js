@@ -248,12 +248,6 @@ function parseDate(value) {
   return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
 }
 
-function sameDay(first, second) {
-  return first.getFullYear() === second.getFullYear()
-    && first.getMonth() === second.getMonth()
-    && first.getDate() === second.getDate();
-}
-
 function showLoading() {
   const status = document.getElementById('weather-status');
   status.classList.remove('status--error');
@@ -279,18 +273,10 @@ function showForecast(data) {
     + ', ветер ' + Math.round(data.current.wind_speed_10m) + ' м/с';
 
   const cards = document.querySelectorAll('.day');
-  const today = new Date();
   for (let i = 0; i < cards.length; i++) {
     const date = parseDate(data.daily.time[i]);
     const title = cards[i].querySelector('.day__title');
-    let label = formatDay(date);
-    if (sameDay(date, today)) {
-      label = 'Сегодня, ' + label;
-      title.classList.add('day__title--today');
-    } else {
-      title.classList.remove('day__title--today');
-    }
-    title.textContent = label;
+    title.textContent = (i === 0 ? 'Сегодня, ' : '') + formatDay(date);
     cards[i].querySelector('.day__temp').textContent = 'от ' + formatTemp(data.daily.temperature_2m_min[i])
       + ' до ' + formatTemp(data.daily.temperature_2m_max[i]);
     cards[i].querySelector('.day__summary').textContent = weatherText(data.daily.weather_code[i]);
