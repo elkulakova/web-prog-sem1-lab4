@@ -175,16 +175,10 @@ function renderCityForm() {
     attrs: { type: 'submit' },
   });
 
-  const form = createElement('form', {
+  return createElement('form', {
     className: 'city-form',
     children: [title, label, input, suggestions, error, button],
   });
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-  });
-
-  return form;
 }
 
 function renderApp() {
