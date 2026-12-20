@@ -1,5 +1,5 @@
 function fetchCities(query) {
-  const url = 'https://geocoding-api.open-meteo.com/v1/search'
+  const url = CITY_SEARCH_URL
     + '?name=' + encodeURIComponent(query)
     + '&count=5&language=ru&format=json';
 
@@ -17,7 +17,7 @@ function fetchCities(query) {
 }
 
 function fetchForecast(latitude, longitude) {
-  const url = 'https://api.open-meteo.com/v1/forecast'
+  const url = FORECAST_URL
     + '?latitude=' + latitude
     + '&longitude=' + longitude
     + '&current=temperature_2m,weather_code,wind_speed_10m'

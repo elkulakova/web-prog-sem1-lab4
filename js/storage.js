@@ -1,6 +1,6 @@
 function loadPlaces() {
   try {
-    const raw = localStorage.getItem('weather-places');
+    const raw = localStorage.getItem(PLACES_STORAGE_KEY);
     if (!raw) {
       return null;
     }
@@ -16,7 +16,7 @@ function loadPlaces() {
 
 function savePlaces(places) {
   try {
-    localStorage.setItem('weather-places', JSON.stringify(places));
+    localStorage.setItem(PLACES_STORAGE_KEY, JSON.stringify(places));
     return true;
   } catch (error) {
     return false;

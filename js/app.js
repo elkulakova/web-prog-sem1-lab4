@@ -25,7 +25,7 @@ function selectLocation(button) {
   button.classList.add('location--active');
   remember();
 
-  if (button.textContent === 'Текущее местоположение') {
+  if (button.textContent === CURRENT_LOCATION_LABEL) {
     if (currentPlace) {
       loadWeather(currentPlace);
     } else {
@@ -50,14 +50,14 @@ function selectLocation(button) {
 function remember() {
   const savedCities = [];
   const buttons = locations.querySelectorAll('.location');
-  let active = 'Текущее местоположение';
+  let active = CURRENT_LOCATION_LABEL;
 
   for (let i = 0; i < buttons.length; i++) {
     const name = buttons[i].textContent;
     if (buttons[i].classList.contains('location--active')) {
       active = name;
     }
-    if (name === 'Текущее местоположение') {
+    if (name === CURRENT_LOCATION_LABEL) {
       continue;
     }
     const latitude = Number(buttons[i].dataset.latitude);
@@ -330,18 +330,18 @@ function loadCurrentPlace() {
   showLoading();
   navigator.geolocation.getCurrentPosition(function (position) {
     currentPlace = {
-      name: 'Текущее местоположение',
+      name: CURRENT_LOCATION_LABEL,
       latitude: position.coords.latitude,
       longitude: position.coords.longitude,
     };
     remember();
     const active = locations.querySelector('.location--active');
-    if (!active || active.textContent === 'Текущее местоположение') {
+    if (!active || active.textContent === CURRENT_LOCATION_LABEL) {
       loadWeather(currentPlace);
     }
   }, function () {
     const active = locations.querySelector('.location--active');
-    if (!active || active.textContent === 'Текущее местоположение') {
+    if (!active || active.textContent === CURRENT_LOCATION_LABEL) {
       showError('Доступ к геолокации запрещён. Добавьте город.');
     }
   });
@@ -358,7 +358,7 @@ document.getElementById('refresh-btn').addEventListener('click', function () {
 function restorePlaces(saved) {
   if (saved.current && typeof saved.current.latitude === 'number' && typeof saved.current.longitude === 'number') {
     currentPlace = {
-      name: 'Текущее местоположение',
+      name: CURRENT_LOCATION_LABEL,
       latitude: saved.current.latitude,
       longitude: saved.current.longitude,
     };
@@ -377,7 +377,7 @@ function restorePlaces(saved) {
     }
   }
 
-  if (saved.active === 'Текущее местоположение') {
+  if (saved.active === CURRENT_LOCATION_LABEL) {
     activeButton = locations.querySelector('.location');
   }
 

@@ -60,23 +60,16 @@ function renderCurrentWeather() {
   });
 }
 
-function formatDay(date) {
-  const months = [
-    'января',
-    'февраля',
-    'марта',
-    'апреля',
-    'мая',
-    'июня',
-    'июля',
-    'августа',
-    'сентября',
-    'октября',
-    'ноября',
-    'декабря',
-  ];
+function weatherText(code) {
+  if (!Number.isInteger(code) || code < 0) {
+    return '—';
+  }
+  const match = WEATHER_DESCRIPTIONS.find((item) => code <= item.maxCode);
+  return match ? match.text : '—';
+}
 
-  return date.getDate() + ' ' + months[date.getMonth()];
+function formatDay(date) {
+  return date.getDate() + ' ' + MONTHS[date.getMonth()];
 }
 
 function renderDayCard(title, isToday) {
@@ -125,7 +118,7 @@ function renderForecast() {
 function renderLocations() {
   const currentButton = createElement('button', {
     className: 'location location--active',
-    text: 'Текущее местоположение',
+    text: CURRENT_LOCATION_LABEL,
     attrs: { type: 'button' },
   });
 

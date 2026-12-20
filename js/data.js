@@ -1,27 +1,31 @@
-function weatherText(code) {
-  if (code === 0) {
-    return 'Ясно';
-  }
-  if (code <= 3) {
-    return 'Облачно';
-  }
-  if (code <= 48) {
-    return 'Туман';
-  }
-  if (code <= 57) {
-    return 'Морось';
-  }
-  if (code <= 67) {
-    return 'Дождь';
-  }
-  if (code <= 77) {
-    return 'Снег';
-  }
-  if (code <= 82) {
-    return 'Ливень';
-  }
-  if (code <= 86) {
-    return 'Снег';
-  }
-  return 'Гроза';
-}
+const CITY_SEARCH_URL = 'https://geocoding-api.open-meteo.com/v1/search';
+const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
+const PLACES_STORAGE_KEY = 'weather-places';
+const CURRENT_LOCATION_LABEL = 'Текущее местоположение';
+
+const MONTHS = [
+  'января',
+  'февраля',
+  'марта',
+  'апреля',
+  'мая',
+  'июня',
+  'июля',
+  'августа',
+  'сентября',
+  'октября',
+  'ноября',
+  'декабря',
+];
+
+const WEATHER_DESCRIPTIONS = [
+  { maxCode: 0, text: 'Ясно' },
+  { maxCode: 3, text: 'Облачно' },
+  { maxCode: 48, text: 'Туман' },
+  { maxCode: 57, text: 'Морось' },
+  { maxCode: 67, text: 'Дождь' },
+  { maxCode: 77, text: 'Снег' },
+  { maxCode: 82, text: 'Ливень' },
+  { maxCode: 86, text: 'Снег' },
+  { maxCode: 99, text: 'Гроза' },
+];
