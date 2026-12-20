@@ -5,6 +5,7 @@ const cityInput = document.getElementById('city-input');
 const citySuggestions = document.getElementById('city-suggestions');
 const cityError = document.getElementById('city-error');
 const locations = document.getElementById('locations');
+const currentButton = document.getElementById('current-location');
 
 function clearSuggestions() {
   citySuggestions.replaceChildren();
@@ -25,7 +26,7 @@ function selectLocation(button) {
   button.classList.add('location--active');
   remember();
 
-  if (button.textContent === CURRENT_LOCATION_LABEL) {
+  if (button === currentButton) {
     if (currentPlace) {
       loadWeather(currentPlace);
     } else {
@@ -41,32 +42,36 @@ function selectLocation(button) {
   }
 
   loadWeather({
-    name: button.textContent,
+    name: button.dataset.name,
     latitude: latitude,
     longitude: longitude,
   });
 }
 
+function cityKey(city) {
+  return city.latitude + ',' + city.longitude;
+}
+
 function remember() {
   const savedCities = [];
   const buttons = locations.querySelectorAll('.location');
-  let active = CURRENT_LOCATION_LABEL;
+  let activeCityKey = null;
 
   for (let i = 0; i < buttons.length; i++) {
-    const name = buttons[i].textContent;
-    if (buttons[i].classList.contains('location--active')) {
-      active = name;
-    }
-    if (name === CURRENT_LOCATION_LABEL) {
+    const button = buttons[i];
+    if (button === currentButton) {
       continue;
     }
-    const latitude = Number(buttons[i].dataset.latitude);
-    const longitude = Number(buttons[i].dataset.longitude);
+    const latitude = Number(button.dataset.latitude);
+    const longitude = Number(button.dataset.longitude);
     if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
       continue;
     }
+    if (button.classList.contains('location--active')) {
+      activeCityKey = cityKey(button.dataset);
+    }
     savedCities.push({
-      name: name,
+      name: button.dataset.name,
       latitude: latitude,
       longitude: longitude,
     });
@@ -78,7 +83,7 @@ function remember() {
       longitude: currentPlace.longitude,
     } : null,
     cities: savedCities,
-    active: active,
+    activeCityKey: activeCityKey,
   });
   document.getElementById('storage-status').textContent = saved
     ? ''
@@ -92,6 +97,7 @@ function addLocationButton(city) {
     text: label,
     attrs: { type: 'button' },
     dataset: {
+      name: label,
       latitude: city.latitude,
       longitude: city.longitude,
     },
@@ -116,7 +122,7 @@ function addLocationButton(city) {
     const wasActive = button.classList.contains('location--active');
     item.remove();
     if (wasActive) {
-      selectLocation(locations.querySelector('.location'));
+      selectLocation(currentButton);
       return;
     }
     remember();
@@ -132,10 +138,7 @@ function bindLocation(button) {
   });
 }
 
-const initialButtons = locations.querySelectorAll('.location');
-for (let i = 0; i < initialButtons.length; i++) {
-  bindLocation(initialButtons[i]);
-}
+bindLocation(currentButton);
 
 function cityLabel(city) {
   if (city.admin1 && city.admin1 !== city.name) {
@@ -335,13 +338,11 @@ function loadCurrentPlace() {
       longitude: position.coords.longitude,
     };
     remember();
-    const active = locations.querySelector('.location--active');
-    if (!active || active.textContent === CURRENT_LOCATION_LABEL) {
+    if (currentButton.classList.contains('location--active')) {
       loadWeather(currentPlace);
     }
   }, function () {
-    const active = locations.querySelector('.location--active');
-    if (!active || active.textContent === CURRENT_LOCATION_LABEL) {
+    if (currentButton.classList.contains('location--active')) {
       showError('Доступ к геолокации запрещён. Добавьте город.');
     }
   });
@@ -364,7 +365,7 @@ function restorePlaces(saved) {
     };
   }
 
-  let activeButton = locations.querySelector('.location');
+  let activeButton = currentButton;
   const savedCities = saved.cities || [];
   for (let i = 0; i < savedCities.length; i++) {
     const city = savedCities[i];
@@ -372,18 +373,13 @@ function restorePlaces(saved) {
       continue;
     }
     const button = addLocationButton(city);
-    if (city.name === saved.active) {
+    // В старых сохранениях активный город записан по названию.
+    if (cityKey(city) === saved.activeCityKey || city.name === saved.active) {
       activeButton = button;
     }
   }
 
-  if (saved.active === CURRENT_LOCATION_LABEL) {
-    activeButton = locations.querySelector('.location');
-  }
-
-  if (activeButton) {
-    selectLocation(activeButton);
-  }
+  selectLocation(activeButton);
 }
 
 function start() {

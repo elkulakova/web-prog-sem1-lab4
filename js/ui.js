@@ -119,7 +119,7 @@ function renderLocations() {
   const currentButton = createElement('button', {
     className: 'location location--active',
     text: CURRENT_LOCATION_LABEL,
-    attrs: { type: 'button' },
+    attrs: { type: 'button', id: 'current-location' },
   });
 
   return createElement('nav', {
