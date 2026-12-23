@@ -1,7 +1,7 @@
 function fetchCities(query) {
   const url = CITY_SEARCH_URL
     + '?name=' + encodeURIComponent(query)
-    + '&count=5&language=ru&format=json';
+    + '&count=10&language=ru&format=json';
 
   return fetch(url).then(function (response) {
     if (!response.ok) {
@@ -12,7 +12,10 @@ function fetchCities(query) {
     if (!data.results) {
       return [];
     }
-    return data.results;
+    return data.results.filter(function (city) {
+      return CITY_FEATURE_CODES.has(city.feature_code)
+        && Number.isFinite(city.latitude) && Number.isFinite(city.longitude);
+    }).slice(0, 5);
   });
 }
 

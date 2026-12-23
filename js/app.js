@@ -27,11 +27,7 @@ function selectLocation(button) {
   remember();
 
   if (button === currentButton) {
-    if (currentPlace) {
-      loadWeather(currentPlace);
-    } else {
-      loadCurrentPlace();
-    }
+    loadCurrentPlace();
     return;
   }
 
@@ -174,6 +170,7 @@ function showSuggestions() {
     if (searchId !== searchNumber || cityInput.value.trim() !== query) {
       return;
     }
+    cityError.textContent = '';
     if (!results.length) {
       cityError.textContent = 'Город не найден';
       return;
@@ -220,7 +217,6 @@ cityInput.addEventListener('input', function () {
 
 cityForm.addEventListener('submit', function (event) {
   event.preventDefault();
-  clearSuggestions();
 
   const typed = cityInput.value.trim();
   if (!typed) {
@@ -254,10 +250,10 @@ function parseDate(value) {
   return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
 }
 
-function showLoading() {
+function showLoading(message = 'Загрузка прогноза…') {
   const status = document.getElementById('weather-status');
   status.classList.remove('status--error');
-  status.textContent = 'Загрузка прогноза…';
+  status.textContent = message;
   document.getElementById('refresh-btn').disabled = true;
 }
 
@@ -319,41 +315,50 @@ function clearForecast(placeName = '—') {
 }
 
 function loadCurrentPlace() {
-  if (activePlace) {
-    requestNumber += 1;
-    activePlace = null;
-    clearForecast();
-  }
+  requestNumber += 1;
+  const requestId = requestNumber;
+  activePlace = null;
+  clearForecast(CURRENT_LOCATION_LABEL);
 
   if (!navigator.geolocation) {
     showError('Геолокация недоступна. Добавьте город.');
     return;
   }
 
-  showLoading();
+  showLoading('Определяем местоположение…');
   navigator.geolocation.getCurrentPosition(function (position) {
+    if (requestId !== requestNumber) {
+      return;
+    }
     currentPlace = {
       name: CURRENT_LOCATION_LABEL,
       latitude: position.coords.latitude,
       longitude: position.coords.longitude,
     };
     remember();
-    if (currentButton.classList.contains('location--active')) {
-      loadWeather(currentPlace);
+    loadWeather(currentPlace);
+  }, function (error) {
+    if (requestId !== requestNumber) {
+      return;
     }
-  }, function () {
-    if (currentButton.classList.contains('location--active')) {
+    if (error.code === error.PERMISSION_DENIED) {
+      currentPlace = null;
+      remember();
       showError('Доступ к геолокации запрещён. Добавьте город.');
+    } else if (currentPlace) {
+      loadWeather({ ...currentPlace, name: 'Последнее известное местоположение' });
+    } else {
+      showError('Не удалось определить местоположение. Попробуйте ещё раз или добавьте город.');
     }
-  });
+  }, { timeout: 10000, maximumAge: 0 });
 }
 
 document.getElementById('refresh-btn').addEventListener('click', function () {
-  if (activePlace) {
+  if (currentButton.classList.contains('location--active')) {
+    loadCurrentPlace();
+  } else {
     loadWeather(activePlace);
-    return;
   }
-  loadCurrentPlace();
 });
 
 function restorePlaces(saved) {

@@ -68,6 +68,12 @@ button {
   margin-top: 1.5rem;
 }
 
+.location,
+.current__place,
+.city-form__option {
+  overflow-wrap: anywhere;
+}
+
 .location {
   max-width: 100%;
   border: 0;

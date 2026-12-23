@@ -3,6 +3,11 @@ const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 const PLACES_STORAGE_KEY = 'weather-places';
 const CURRENT_LOCATION_LABEL = 'Текущее местоположение';
 
+// Коды GeoNames для населённых пунктов, административных центров и столиц.
+const CITY_FEATURE_CODES = new Set([
+  'PPL', 'PPLA', 'PPLA2', 'PPLA3', 'PPLA4', 'PPLA5', 'PPLC', 'PPLCD', 'PPLG',
+]);
+
 const MONTHS = [
   'января',
   'февраля',
