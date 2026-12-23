@@ -2,7 +2,7 @@
 
 Прогноз погоды в браузере: текущее место или выбранный город, сегодня и два следующих дня. Стек — HTML, CSS и чистый JavaScript (DOM API).
 
-[Открыть приложение](https://elkulakova.github.io/web-prog-sem1-lab4/) · [Репозиторий](https://github.com/elkulakova/web-prog-sem1-lab4) · [Условие лабораторной](./TASK.md)
+[Открыть приложение](https://elkulakova.github.io/web-prog-sem1-lab4/) · [Репозиторий](https://github.com/elkulakova/web-prog-sem1-lab4) · [Демонстрация](https://drive.google.com/drive/u/0/folders/1oPPt6LdHXsylo2sZo_Qdd5ClUJFBwHW7)
 
 ## Как открыть локально
 
